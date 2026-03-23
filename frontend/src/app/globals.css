@@ -1,0 +1,53 @@
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/500.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  --font-sora: "Sora";
+  --font-plex-mono: "IBM Plex Mono";
+  --ink-900: #12222a;
+  --ink-700: #2d4c57;
+  --ink-500: #4a6670;
+  --surface: #f4f8f2;
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-strong: #ffffff;
+  --line: rgba(18, 34, 42, 0.14);
+  --accent-teal: #0f9aa8;
+  --accent-gold: #f2c14e;
+  --accent-coral: #ef6f6c;
+  --accent-sage: #5f9d69;
+  --shadow-soft: 0 16px 40px rgba(18, 34, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--ink-900);
+  font-family: var(--font-sora), "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(242, 193, 78, 0.35), transparent 32%),
+    radial-gradient(circle at 85% 12%, rgba(15, 154, 168, 0.26), transparent 34%),
+    radial-gradient(circle at 80% 78%, rgba(95, 157, 105, 0.25), transparent 30%),
+    linear-gradient(145deg, #f4f8f2 0%, #edf7f7 52%, #fdf7eb 100%);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

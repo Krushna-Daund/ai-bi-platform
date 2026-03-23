@@ -1,0 +1,289 @@
+.page {
+  min-height: 100vh;
+  padding: 2rem 1.2rem 2.6rem;
+}
+
+.shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.header {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+  border: 1px solid rgba(18, 34, 42, 0.12);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  padding: 1.7rem 1.5rem;
+  animation: fadeSlide 0.55s ease-out;
+}
+
+.eyebrow {
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.45rem;
+}
+
+.header h1 {
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--ink-700);
+  max-width: 720px;
+}
+
+.errorBanner {
+  border-radius: 16px;
+  border: 1px solid rgba(239, 111, 108, 0.5);
+  background: rgba(239, 111, 108, 0.13);
+  color: #8f2926;
+  padding: 0.9rem 1rem;
+  font-size: 0.94rem;
+}
+
+.statsGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.statCard {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+  padding: 1.1rem 1.1rem 1rem;
+  backdrop-filter: blur(7px);
+  animation: fadeSlide 0.55s ease-out;
+}
+
+.statCard p {
+  font-size: 0.82rem;
+  color: var(--ink-500);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.45rem;
+}
+
+.statCard h2 {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1.2fr 0.95fr;
+}
+
+.panel,
+.chatPanel {
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(7px);
+  padding: 1rem 1rem 1.1rem;
+  animation: fadeSlide 0.62s ease-out;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.panelHeader h3 {
+  font-size: 1.08rem;
+}
+
+.panelHeader span {
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  font-family: var(--font-plex-mono), monospace;
+}
+
+.chartWrap {
+  width: 100%;
+  height: 310px;
+}
+
+.placeholder {
+  color: var(--ink-700);
+  padding: 1.8rem 0.2rem 1.2rem;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+
+.legendItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(18, 34, 42, 0.1);
+  border-radius: 12px;
+  padding: 0.44rem 0.58rem;
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.legendDot {
+  width: 0.66rem;
+  height: 0.66rem;
+  border-radius: 999px;
+}
+
+.legendItem p {
+  color: var(--ink-700);
+  font-size: 0.88rem;
+}
+
+.legendItem strong {
+  font-size: 0.9rem;
+}
+
+.chatPanel {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.chatLog {
+  border-radius: 14px;
+  border: 1px solid rgba(18, 34, 42, 0.1);
+  background: rgba(255, 255, 255, 0.74);
+  padding: 0.78rem;
+  max-height: 310px;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.message {
+  border-radius: 12px;
+  padding: 0.62rem 0.7rem;
+}
+
+.userMessage {
+  background: rgba(15, 154, 168, 0.12);
+  border: 1px solid rgba(15, 154, 168, 0.28);
+}
+
+.assistantMessage {
+  background: rgba(95, 157, 105, 0.14);
+  border: 1px solid rgba(95, 157, 105, 0.26);
+}
+
+.messageRole {
+  font-family: var(--font-plex-mono), monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--ink-500);
+  margin-bottom: 0.25rem;
+}
+
+.message p:last-child {
+  color: var(--ink-900);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chatForm {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem;
+}
+
+.chatForm input {
+  border-radius: 12px;
+  border: 1px solid rgba(18, 34, 42, 0.2);
+  padding: 0.76rem 0.85rem;
+  font-size: 0.96rem;
+  font-family: var(--font-sora), sans-serif;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.chatForm input:focus {
+  outline: 2px solid rgba(15, 154, 168, 0.32);
+  outline-offset: 1px;
+}
+
+.chatForm button {
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-teal), #0f7f89);
+  color: #ffffff;
+  padding: 0.75rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chatForm button:hover:enabled {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 154, 168, 0.24);
+}
+
+.chatForm button:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+@keyframes fadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chartWrap {
+    height: 290px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 1rem 0.7rem 1.5rem;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .panelHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .legend {
+    grid-template-columns: 1fr;
+  }
+
+  .chatForm {
+    grid-template-columns: 1fr;
+  }
+}
