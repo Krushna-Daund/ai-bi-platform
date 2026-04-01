@@ -1,5 +1,36 @@
+# ── Python ──────────────────────────────
 venv/
 __pycache__/
-.env
 *.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# ── Environment ─────────────────────────
+.env
+.env.local
+
+# ── AI / Vector DB ──────────────────────
+ai/chroma_db/
+
+# ── Logs ────────────────────────────────
+*.log
+*.txt
+!README.md
+!PROJECT_OVERVIEW.md
+
+# ── Node / Next.js ──────────────────────
 node_modules/
+frontend/.next/
+frontend/out/
+
+# ── IDE ─────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ──────────────────────────────────
+.DS_Store
+Thumbs.db

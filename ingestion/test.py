@@ -1,1 +1,0 @@
-print("AI BI Platform started successfully")

@@ -1,0 +1,68 @@
+version: '3.9'
+
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aibi-backend
+    ports:
+      - "8001:8001"
+    environment:
+      - MONGO_URI=${MONGO_URI}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_CHAT_MODEL=${GROQ_CHAT_MODEL}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL}
+      - PLATFORM_API_KEY=${PLATFORM_API_KEY}
+      - ALLOWED_ORIGIN=http://localhost:3000
+      - PYTHONPATH=/app
+    volumes:
+      - chroma_data:/app/ai/chroma_db
+      - pipeline_data:/app/data_pipeline/bronze
+      - pipeline_silver:/app/data_pipeline/silver
+      - pipeline_gold:/app/data_pipeline/gold
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: aibi-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8001
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aibi-pipeline
+    command: python data_pipeline/run_pipeline.py
+    environment:
+      - MONGO_URI=${MONGO_URI}
+      - PYTHONPATH=/app
+    volumes:
+      - pipeline_data:/app/data_pipeline/bronze
+      - pipeline_silver:/app/data_pipeline/silver
+      - pipeline_gold:/app/data_pipeline/gold
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  chroma_data:
+  pipeline_data:
+  pipeline_silver:
+  pipeline_gold:

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 const BACKEND_URL = process.env.BACKEND_API_URL || "http://127.0.0.1:8001";
+const API_KEY = process.env.NEXT_PUBLIC_API_KEY || "";
 
 async function resolvePathSegments(paramsPromiseOrObject) {
   const params =
@@ -18,10 +19,12 @@ async function proxyRequest(request, paramsPromiseOrObject, method) {
   const targetUrl = `${BACKEND_URL}/${backendPath}${incomingUrl.search}`;
 
   const headers = {};
+  if (API_KEY) headers["x-api-key"] = API_KEY;
   const contentType = request.headers.get("content-type");
   if (contentType) {
     headers["content-type"] = contentType;
   }
+
 
   const init = {
     method,
